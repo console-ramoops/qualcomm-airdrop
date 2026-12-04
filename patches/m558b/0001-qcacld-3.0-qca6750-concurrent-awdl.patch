@@ -67,7 +67,7 @@ index 0000000..dc45f1b
 +#endif /* _WLAN_AWDL_API_H_ */
 diff --git a/core/hdd/src/wlan_hdd_awdl.h b/core/hdd/src/wlan_hdd_awdl.h
 new file mode 100644
-index 0000000..cd1215d
+index 0000000..c621728
 --- /dev/null
 +++ b/core/hdd/src/wlan_hdd_awdl.h
 @@ -0,0 +1,534 @@
@@ -400,7 +400,7 @@ index 0000000..cd1215d
 +		goto fail;
 +	}
 +	ret = wlan_hdd_add_monitor_check(hdd_ctx, &mon, "awdlmon0", true,
-+					 NET_NAME_UNKNOWN, false);
++					 NET_NAME_UNKNOWN);
 +	if (ret) {
 +		osif_vdev_sync_trans_stop(sync);
 +		osif_vdev_sync_destroy(sync);
