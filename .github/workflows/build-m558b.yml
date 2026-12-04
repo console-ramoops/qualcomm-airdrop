@@ -41,6 +41,9 @@ jobs:
 
           sed -i 's|^SUBLEVEL = .*|SUBLEVEL = 198|' "$KSRC/Makefile"
           sed -i 's|^EXTRAVERSION =.*|EXTRAVERSION = -android12-9|' "$KSRC/Makefile"
+          # Running kernel is 5.10.240 (exports __skb_get_hash, not 5.10.273's __skb_get_hash_net)
+          sed -i 's|void __skb_get_hash_net(const struct net \*net, struct sk_buff \*skb);|void __skb_get_hash(struct sk_buff *skb);\nvoid __skb_get_hash_net(const struct net *net, struct sk_buff *skb);|' "$KSRC/include/linux/skbuff.h"
+          sed -i 's|__skb_get_hash_net(NULL, skb);|__skb_get_hash(skb);|' "$KSRC/include/linux/skbuff.h"
 
           mkdir -p "$KOUT"
           cp stock-artifacts/m558b/kernel.config "$KOUT/.config"
