@@ -23,9 +23,7 @@ jobs:
 
       - name: Fetch AOSP clang-r416183b (clang 12.0.5)
         run: |
-          mkdir -p "$RUNNER_TEMP/clang-r416183b"
-          curl -fSL "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12-release/clang-r416183b.tar.gz" \
-            | tar -xz -C "$RUNNER_TEMP/clang-r416183b"
+          git clone --depth=1 https://github.com/LineageOS/android_prebuilts_clang_kernel_linux-x86_clang-r416183b.git "$RUNNER_TEMP/clang-r416183b"
           "$RUNNER_TEMP/clang-r416183b/bin/clang" --version
 
       - name: Clone SM7450 kernel and WLAN module sources
