@@ -51,10 +51,10 @@ jobs:
           sed -i 's|^CONFIG_TRIM_UNUSED_KSYMS=y|# CONFIG_TRIM_UNUSED_KSYMS is not set|' "$KOUT/.config"
           sed -i 's|^CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION="-gki-33505318-abM558BXXS3DZH1"|' "$KOUT/.config"
 
-          make -C "$KSRC" O="$KOUT" ARCH=arm64 LLVM=1 LLVM_IAS=1 LOCALVERSION= olddefconfig
-          make -k -C "$KSRC" O="$KOUT" -j"$(nproc)" ARCH=arm64 LLVM=1 LLVM_IAS=1 LOCALVERSION= prepare scripts || true
+          make -C "$KSRC" O="$KOUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 LOCALVERSION= olddefconfig
+          make -k -C "$KSRC" O="$KOUT" -j"$(nproc)" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 LOCALVERSION= prepare scripts || true
 
-          "$CLANG/clang" -E -P -D__KERNEL__ -D__ASSEMBLY__ -DLINKER_SCRIPT \
+          "$CLANG/clang" --target=aarch64-linux-gnu -E -P -D__KERNEL__ -D__ASSEMBLY__ -DLINKER_SCRIPT \
             -I"$KSRC/arch/arm64/include" -I"$KOUT/arch/arm64/include/generated" \
             -I"$KSRC/include" -I"$KOUT/include" \
             -include "$KSRC/include/linux/kconfig.h" \
@@ -81,7 +81,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"
           make -C "$KSRC" O="$KOUT" \
             M="$MODS/wlan/qcacld-3.0" \
-            ARCH=arm64 LLVM=1 LLVM_IAS=1 LOCALVERSION= \
+            ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 LOCALVERSION= \
             KCFLAGS="-Wno-macro-redefined" \
             WLAN_ROOT="$MODS/wlan/qcacld-3.0" \
             WLAN_COMMON_ROOT=cmn \
