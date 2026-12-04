@@ -872,10 +872,10 @@ index b8b11c4..d4c8c9f 100755
 +}
 diff --git a/core/wma/src/wma_awdl_bridge.h b/core/wma/src/wma_awdl_bridge.h
 new file mode 100644
-index 0000000..b3481da
+index 0000000..1db6957
 --- /dev/null
 +++ b/core/wma/src/wma_awdl_bridge.h
-@@ -0,0 +1,958 @@
+@@ -0,0 +1,960 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Concurrent SM8750 peach_v2 AWDL raw 802.11 TX bridge & RX MAC filter.
@@ -886,6 +886,8 @@ index 0000000..b3481da
 +
 +#include <linux/workqueue.h>
 +#include <linux/hrtimer.h>
++#include "wlan_p2p_public_struct.h"
++#include "wmi_unified_p2p_api.h"
 +#include <linux/completion.h>
 +#include <linux/slab.h>
 +#include <linux/module.h>
@@ -1465,7 +1467,7 @@ index 0000000..b3481da
 +
 +int wma_awdl_rx_filter_clear(uint8_t vdev_id)
 +{
-+	struct set_rx_mac_filter param = { 0 };
++	struct p2p_set_mac_filter param = { 0 };
 +	tp_wma_handle wma = cds_get_context(QDF_MODULE_ID_WMA);
 +	QDF_STATUS status;
 +	unsigned long flags;
@@ -1491,7 +1493,7 @@ index 0000000..b3481da
 +	param.freq = freq;
 +	qdf_mem_copy(param.mac, mac, ETH_ALEN);
 +	param.set = false;
-+	status = wmi_unified_set_mac_addr_rx_filter(wma->wmi_handle, &param);
++	status = wmi_send_set_mac_addr_rx_filter_cmd(wma->wmi_handle, &param);
 +	pr_info("AWDLRXFILTER: clear vdev=%u freq=%u mac=%pM status=%u\n",
 +		vdev_id, freq, mac, status);
 +	return QDF_IS_STATUS_ERROR(status) ? -EIO : 0;
@@ -1499,7 +1501,7 @@ index 0000000..b3481da
 +
 +int wma_awdl_rx_filter_arm(uint8_t vdev_id, const uint8_t *mac, uint16_t freq)
 +{
-+	struct set_rx_mac_filter param = { 0 };
++	struct p2p_set_mac_filter param = { 0 };
 +	tp_wma_handle wma = cds_get_context(QDF_MODULE_ID_WMA);
 +	QDF_STATUS status;
 +	unsigned long flags;
@@ -1531,7 +1533,7 @@ index 0000000..b3481da
 +	awdl_rx_filter_reply_status = -1;
 +	spin_unlock_irqrestore(&awdl_rx_filter_lock, flags);
 +
-+	status = wmi_unified_set_mac_addr_rx_filter(wma->wmi_handle, &param);
++	status = wmi_send_set_mac_addr_rx_filter_cmd(wma->wmi_handle, &param);
 +	pr_info("AWDLRXFILTER: set vdev=%u freq=%u mac=%pM status=%u\n",
 +		vdev_id, freq, mac, status);
 +	if (QDF_IS_STATUS_ERROR(status)) {
